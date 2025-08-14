@@ -1,7 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { Code, TestTube, Palette, FileText } from 'lucide-react';
+
+// Lazy load tools
+const CodeEditor = React.lazy(() => import('./Playground/tools/CodeEditor'));
+const JSONFormatter = React.lazy(() => import('./Playground/tools/JSONFormatter'));
 
 const PlaygroundSection = styled.section`
   padding: var(--space-20) 0;
@@ -117,15 +121,27 @@ const PlaygroundContent = styled.div`
   display: ${props => props.active ? 'flex' : 'none'};
   flex: 1;
   flex-direction: column;
+`;
+
+const LoadingSpinner = styled.div`
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8);
-  text-align: center;
+  flex: 1;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
 `;
 
 const ComingSoonMessage = styled.div`
   max-width: 400px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+  padding: var(--space-8);
 `;
 
 const ComingSoonIcon = styled.div`
@@ -187,6 +203,8 @@ const Playground = () => {
       id: 'editor',
       name: 'Code Editor',
       icon: <Code size={20} />,
+      component: CodeEditor,
+      implemented: true,
       features: [
         'Multi-language support (HTML, CSS, JS)',
         'Syntax highlighting',
@@ -196,9 +214,24 @@ const Playground = () => {
       ]
     },
     {
+      id: 'json-formatter',
+      name: 'JSON Tools',
+      icon: <FileText size={20} />,
+      component: JSONFormatter,
+      implemented: true,
+      features: [
+        'JSON formatting',
+        'Syntax validation',
+        'Minify/beautify',
+        'Error highlighting',
+        'Schema validation'
+      ]
+    },
+    {
       id: 'api-tester',
       name: 'API Tester',
       icon: <TestTube size={20} />,
+      implemented: false,
       features: [
         'REST API testing',
         'Multiple HTTP methods',
@@ -211,24 +244,13 @@ const Playground = () => {
       id: 'color-tools',
       name: 'Color Tools',
       icon: <Palette size={20} />,
+      implemented: false,
       features: [
         'Color picker',
         'Gradient generator',
         'Palette creation',
         'Color conversion',
         'Accessibility checker'
-      ]
-    },
-    {
-      id: 'json-formatter',
-      name: 'JSON Tools',
-      icon: <FileText size={20} />,
-      features: [
-        'JSON formatting',
-        'Syntax validation',
-        'Minify/beautify',
-        'Error highlighting',
-        'Schema validation'
       ]
     }
   ];
@@ -284,20 +306,26 @@ const Playground = () => {
                 key={tab.id}
                 active={activeTab === tab.id}
               >
-                <ComingSoonMessage>
-                  <ComingSoonIcon>
-                    {tab.icon}
-                  </ComingSoonIcon>
-                  <ComingSoonTitle>{tab.name}</ComingSoonTitle>
-                  <ComingSoonText>
-                    This powerful tool is coming soon! Here's what you can expect:
-                  </ComingSoonText>
-                  <FeatureList>
-                    {tab.features.map((feature, index) => (
-                      <li key={index}>{feature}</li>
-                    ))}
-                  </FeatureList>
-                </ComingSoonMessage>
+                {tab.implemented ? (
+                  <Suspense fallback={<LoadingSpinner>Loading tool...</LoadingSpinner>}>
+                    <tab.component />
+                  </Suspense>
+                ) : (
+                  <ComingSoonMessage>
+                    <ComingSoonIcon>
+                      {tab.icon}
+                    </ComingSoonIcon>
+                    <ComingSoonTitle>{tab.name}</ComingSoonTitle>
+                    <ComingSoonText>
+                      This powerful tool is coming soon! Here's what you can expect:
+                    </ComingSoonText>
+                    <FeatureList>
+                      {tab.features.map((feature, index) => (
+                        <li key={index}>{feature}</li>
+                      ))}
+                    </FeatureList>
+                  </ComingSoonMessage>
+                )}
               </PlaygroundContent>
             ))}
           </PlaygroundMain>

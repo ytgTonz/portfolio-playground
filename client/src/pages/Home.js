@@ -11,6 +11,10 @@ const HeroSection = styled.section`
   align-items: center;
   overflow: hidden;
   background: #fafafa;
+  
+  .dark & {
+    background: #0f172a;
+  }
 `;
 
 const HeroBackground = styled.div`
