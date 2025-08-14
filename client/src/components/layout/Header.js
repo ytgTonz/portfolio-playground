@@ -10,13 +10,14 @@ const HeaderWrapper = styled.header`
   top: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 
   .dark & {
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 `;
 
@@ -33,24 +34,11 @@ const NavContainer = styled.div`
 const Brand = styled(Link)`
   display: flex;
   align-items: center;
-  gap: var(--space-3);
   text-decoration: none;
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1.125rem;
-`;
-
-const BrandIcon = styled.div`
-  width: 36px;
-  height: 36px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 700;
-  font-size: 0.875rem;
+  line-height: 1.6;
 `;
 
 const NavMenu = styled(motion.nav)`
@@ -88,25 +76,30 @@ const NavLink = styled(Link)`
   transition: all 0.2s ease;
   position: relative;
 
-  &:hover,
-  &.active {
-    color: var(--primary);
-    background: rgba(37, 99, 235, 0.1);
+  &:hover {
+    color: var(--text-primary);
   }
 
-  &.active::after {
+  &.active {
+    color: #ff6b35;
+    position: relative;
+  }
+
+  &.active::before {
     content: '';
     position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 4px;
-    height: 4px;
-    background: var(--primary);
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: #ff6b35;
     border-radius: 50%;
 
     @media (max-width: 767px) {
-      display: none;
+      left: -8px;
+      width: 4px;
+      height: 4px;
     }
   }
 `;
@@ -158,7 +151,6 @@ const Header = () => {
   const location = useLocation();
 
   const navigation = [
-    { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Projects', path: '/projects' },
     { name: 'Playground', path: '/playground' },
@@ -176,8 +168,7 @@ const Header = () => {
     <HeaderWrapper>
       <NavContainer>
         <Brand to="/">
-          <BrandIcon>YT</BrandIcon>
-          <span>ytgTonz</span>
+          <span>Hello, I'm ytgTonz</span>
         </Brand>
 
         <AnimatePresence>

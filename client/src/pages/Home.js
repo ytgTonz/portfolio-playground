@@ -10,7 +10,7 @@ const HeroSection = styled.section`
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #fafafa;
 `;
 
 const HeroBackground = styled.div`
@@ -28,7 +28,7 @@ const HeroGradient = styled.div`
 const HeroContainer = styled.div`
   position: relative;
   z-index: 1;
-  color: white;
+  color: var(--text-primary);
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-6);
